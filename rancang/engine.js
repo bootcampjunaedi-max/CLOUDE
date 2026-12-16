@@ -258,6 +258,7 @@ export function setPills(camera, pills) {
 }
 
 export const OVERLAY_CSS = `
+@font-face{font-family:'Poppins';font-weight:600;src:url('./node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2') format('woff2')}
 #overlay{position:absolute;left:0;top:0;width:${W}px;height:${H}px;pointer-events:none;font-family:'Segoe UI Black','Segoe UI',sans-serif}
 #title{position:absolute;left:50%;top:150px;transform:translateX(-50%);display:flex;align-items:center;gap:18px;background:#fff;border:7px solid #222;border-radius:60px;padding:14px 34px 14px 14px;box-shadow:10px 12px 0 #222;white-space:nowrap}
 #ttag{color:#fff;font-size:40px;padding:10px 24px;border-radius:40px;border:5px solid #222;letter-spacing:1px}
@@ -269,7 +270,7 @@ export const OVERLAY_CSS = `
 #lines{position:absolute;left:0;top:0}
 .pill{position:absolute;background:#ffd84d;border:6px solid #ff6fa3;color:#222;font-size:40px;padding:12px 30px;border-radius:50px;white-space:nowrap;box-shadow:7px 8px 0 #222}
 .shout{position:absolute;color:#ffe14d;font-size:96px;-webkit-text-stroke:6px #222;text-shadow:8px 9px 0 #222;white-space:nowrap}
-#cap{position:absolute;left:70px;right:70px;bottom:250px;text-align:center;color:#fff;font-size:50px;line-height:1.22;text-shadow:0 0 6px #000,0 0 14px #000,4px 5px 0 #222;font-family:'Segoe UI Black'}
+#cap{position:absolute;left:70px;right:70px;bottom:250px;text-align:center;color:#fff;font-size:50px;line-height:1.22;text-shadow:0 0 6px #000,0 0 14px #000,4px 5px 0 #222;font-family:'Poppins';font-weight:600}
 #badge{position:absolute;left:60px;top:300px;background:#222;color:#7ff7ff;font-size:64px;padding:10px 30px;border-radius:24px;border:6px solid #7ff7ff;transform-origin:0 0}
 #big{position:absolute;left:50%;top:44%;text-align:center;color:#fff;font-size:92px;line-height:1.1;-webkit-text-stroke:7px #222;text-shadow:10px 12px 0 #222;width:960px}
 `;

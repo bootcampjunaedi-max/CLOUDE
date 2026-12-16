@@ -4,7 +4,7 @@ import numpy as np
 
 folder = sys.argv[1]
 SR, FPS = 48000, 30
-LEAD, GAP, TAIL = 0.35, 0.22, 2.2
+LEAD, GAP, TAIL = 0.35, 0.12, 2.2
 naskah = json.load(open(os.path.join(folder, "naskah.json"), encoding="utf-8"))
 rng = np.random.default_rng(3)
 

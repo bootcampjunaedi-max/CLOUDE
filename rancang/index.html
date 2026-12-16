@@ -11,6 +11,7 @@ const S = await import(`./${v}/scene.js`);
 const TL = await (await fetch(`./${v}/timeline.json`)).json();
 const st = document.createElement('style'); st.textContent = E.OVERLAY_CSS; document.head.appendChild(st);
 E.overlayInit();
+await document.fonts.load("600 50px Poppins"); await document.fonts.ready;
 const ctx = E.setup();
 document.getElementById('stage').appendChild(document.getElementById('overlay'));
 ctx.amp = t => TL.env[Math.min(TL.env.length - 1, Math.max(0, Math.floor(t * 30)))] || 0;
