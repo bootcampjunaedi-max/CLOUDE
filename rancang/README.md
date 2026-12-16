@@ -1,10 +1,10 @@
 # RANCANG — video "Siap-siap gagal dulu" (diorama 3D)
 
-Video vertikal 9:16 dengan gaya preset **Rancang v1**: diorama 3D low-poly (Three.js), potongan melintang, label pil, penghitung GAGAL, tetangga di balik tembok, narasi ElevenLabs suara **Bayu** (`k5zOcoqhg7yq43AJTw1O`) dengan model **eleven_turbo_v2_5**, dibaca mengalir seperti video contoh "Atap Spandek Nggak Berisik". Teks narasi memakai font **Poppins SemiBold**.
+Video vertikal 9:16 dengan gaya preset **Rancang v1**: diorama 3D low-poly (Three.js), potongan melintang, label pil, penghitung GAGAL, tetangga di balik tembok, narasi ElevenLabs suara **Bayu** (`k5zOcoqhg7yq43AJTw1O`) dengan model **eleven_multilingual_v2** (stability 0.5, similarity 0.75, style 0, speaker boost), dibaca mengalir seperti video contoh "Atap Spandek Nggak Berisik". Teks narasi memakai font **Poppins SemiBold**.
 
 | Folder | Video |
 |---|---|
-| `v09/` | No. 9 — Atap tembus cahaya di dapur (64 detik) |
+| `v09/` | No. 9 — Atap tembus cahaya di dapur (70 detik) |
 
 ## Membuat ulang satu video
 
