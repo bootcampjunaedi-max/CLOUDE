@@ -1,0 +1,71 @@
+{
+ "no": 26,
+ "judul": "Kamu pengin buka cuci motor di depan rumah?",
+ "narasi": false,
+ "baris": [
+  {
+   "jenis": "hook",
+   "teks": "Kamu pengin buka cuci motor di depan rumah? Siap-siap gagal empat kali dulu."
+  },
+  {
+   "jenis": "bangun",
+   "teks": "Pertama, kamu siapkan selang, sabun, dan lahan kosong di depan rumah."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi got tetangga penuh busa kayak pesta busa."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya air sabun bercampur oli langsung kamu buang ke got."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu bikin bak pengendap buat menahan lumpur, oli, dan busa."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi lantainya licin, pegawaimu jatuh terpeleset."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya air sabun menggenang di lantai yang datar dan halus."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu bikin lantai miring ke saluran dengan permukaan kasar."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi cipratan air nyembur ke pagar dan jemuran tetangga."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya semprotan bertekanan memantul ke segala arah."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang sekat pembatas di sekitar tempat cuci."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi lumpur di kolong motor nggak mau lepas."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya semprotan selang biasa tekanannya terlalu lemah."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pakai pompa tekanan tinggi."
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Selamat, kamu punya cuci motor yang bersih dan ramai pelanggan!"
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Tetanggamu iri, motornya ikut antre minta dicuci. Habis ini, mau kita rancang apa?"
+  }
+ ]
+}

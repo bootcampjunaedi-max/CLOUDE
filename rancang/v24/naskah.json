@@ -1,0 +1,71 @@
+{
+ "no": 24,
+ "judul": "Kamu pengin kebun hidroponik di atap?",
+ "narasi": false,
+ "baris": [
+  {
+   "jenis": "hook",
+   "teks": "Kamu pengin kebun hidroponik di atap? Siap-siap gagal empat kali dulu."
+  },
+  {
+   "jenis": "bangun",
+   "teks": "Pertama, kamu pasang pipa-pipa berlubang dan pompa air nutrisi."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi sayurnya kurus, akarnya kering di ujung pipa."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya pipanya terlalu miring, air nutrisi lewat terlalu cepat."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu atur pipanya lebih landai supaya airnya mengalir pelan."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi akarnya jadi cokelat, lembek, dan bau."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya akar juga butuh oksigen, dan airnya kekurangan oksigen."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang aerator di tandon nutrisi."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi daunnya gosong kena matahari siang."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya di atap nggak ada naungan, sinar matahari siang terlalu terik."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang paranet buat menyaring sinarnya."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi air di pipa panas kayak air teh."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya pipa berwarna gelap menyerap panas matahari."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pakai pipa berwarna terang yang memantulkan panas."
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Selamat, kamu punya kebun atap yang hijau segar!"
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Tetanggamu iri, tiap hari minta selada. Habis ini, mau kita rancang apa?"
+  }
+ ]
+}

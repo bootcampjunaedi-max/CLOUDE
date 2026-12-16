@@ -1,0 +1,71 @@
+{
+ "no": 30,
+ "judul": "Kamu pengin kandang kambing di halaman?",
+ "narasi": false,
+ "baris": [
+  {
+   "jenis": "hook",
+   "teks": "Kamu pengin kandang kambing di halaman? Siap-siap gagal empat kali dulu."
+  },
+  {
+   "jenis": "bangun",
+   "teks": "Pertama, kamu bikin kandang langsung di atas tanah."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi kotorannya menumpuk, lantainya becek, dan kambingnya sakit."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya kotoran dan air kencing tercampur di lantai tanah."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu bikin kandang panggung dengan lantai bercelah."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi tetangga pingsan tiap angin bertiup."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya kotoran yang menumpuk di kolong melepas gas amonia."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu bikin kolong yang bisa disiram dan dibersihkan rutin."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi kambingnya kabur dan makan tanaman tetangga."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya kambing jago melompat, pagarnya terlalu pendek."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang pagar yang lebih tinggi."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi pas hujan, kambingnya basah kuyup dan kedinginan."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya atapnya sempit, air hujan tampias masuk ke kandang."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang atap yang lebih lebar."
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Selamat, kamu punya kandang kambing yang bersih dan nggak bau!"
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Tetanggamu iri, mau ikut titip kambing. Habis ini, mau kita rancang apa?"
+  }
+ ]
+}

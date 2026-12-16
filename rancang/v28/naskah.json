@@ -1,0 +1,71 @@
+{
+ "no": 28,
+ "judul": "Kamu pengin buka laundry kiloan di rumah?",
+ "narasi": false,
+ "baris": [
+  {
+   "jenis": "hook",
+   "teks": "Kamu pengin buka laundry kiloan di rumah? Siap-siap gagal empat kali dulu."
+  },
+  {
+   "jenis": "bangun",
+   "teks": "Pertama, kamu jejerkan lima mesin cuci di garasi dan jemur di halaman."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi begitu semua mesin dan setrika nyala bareng, seluruh rumah gelap gulita."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya total daya alatnya melebihi daya listrik rumah, jadi MCB langsung turun."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang daya listrik terpisah khusus buat usaha laundry."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi got depan rumah penuh busa."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya air bekas deterjen langsung dibuang ke saluran."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu bikin bak pengendap sebelum air masuk ke got."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi pas musim hujan, jemuranmu basah terus dan pesanan telat."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya jemur di halaman bergantung sama matahari."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu tambah mesin pengering."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi pelanggan komplain bajunya bau apek."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya baju yang masih lembap ditumpuk di ruang tertutup, jamur dan bakteri jadi tumbuh."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu bikin ruang jemur berventilasi, dan baju dilipat setelah benar-benar kering."
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Selamat, kamu punya laundry yang wangi dan selalu tepat waktu!"
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Tetanggamu iri, sekarang ikut nyuci di tempatmu. Habis ini, mau kita rancang apa?"
+  }
+ ]
+}
