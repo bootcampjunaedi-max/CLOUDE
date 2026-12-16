@@ -1,0 +1,71 @@
+{
+ "no": 44,
+ "judul": "Kamu pengin gazebo di atas kolam ikan?",
+ "narasi": false,
+ "baris": [
+  {
+   "jenis": "hook",
+   "teks": "Kamu pengin gazebo di atas kolam ikan? Siap-siap gagal empat kali dulu."
+  },
+  {
+   "jenis": "bangun",
+   "teks": "Pertama, kamu dirikan gazebo kayu di tengah kolam."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi beberapa bulan kemudian, gazebonya miring."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya tiangnya cuma ditancap di lumpur dasar kolam yang lembek."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu bikin fondasi beton di dasar kolam untuk tiap tiang."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi tiap sore, kamu jadi santapan nyamuk."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya nyamuk suka bertelur di air yang tenang."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu masukkan ikan pemakan jentik, seperti guppy atau cupang."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi lantai kayunya licin, kamu hampir nyemplung."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya kayu yang lembap ditumbuhi lumut tipis yang licin."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pakai papan kayu bertekstur kasar."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi tiap hujan, atap gazebo bocor ke kepalamu."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya atapnya terlalu landai, air hujan merembes di sela-selanya."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu bikin atap yang lebih curam."
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Selamat, kamu punya gazebo kolam yang kokoh dan nyaman!"
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Tetanggamu iri, tiap malam ikut nongkrong sambil mancing. Habis ini, mau kita rancang apa?"
+  }
+ ]
+}
