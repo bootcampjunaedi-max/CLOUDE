@@ -1,0 +1,71 @@
+{
+ "no": 11,
+ "judul": "Kamu pengin carport di halaman depan?",
+ "narasi": false,
+ "baris": [
+  {
+   "jenis": "hook",
+   "teks": "Kamu pengin carport di halaman depan? Siap-siap gagal empat kali dulu."
+  },
+  {
+   "jenis": "bangun",
+   "teks": "Pertama, kamu pasang kanopi, mobil kesayanganmu langsung terlindung."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi pas hujan, air dari kanopi tumpah semua ke terasmu."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya air dari atap kanopi nggak punya jalur, jadi jatuh ke teras."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang talang dan bikin lantai sedikit miring ke saluran."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi beberapa bulan kemudian, lantainya retak dilindas mobil."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya beton kuat ditekan tapi lemah ditarik, dan bagian bawah lantai tertarik saat dilindas."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu cor ulang pakai beton bertulang besi."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi pas angin kencang, kanopinya goyang kayak mau terbang."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya tiangnya cuma ditanam dangkal, tanpa angkur dan rangka yang kaku."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang angkur ke fondasi dan rangka penguat."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi lantainya belang-belang hitam kena tetesan oli."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya oli meresap ke pori-pori beton."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu lapisi lantainya dengan pelapis yang gampang dibersihkan."
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Selamat, kamu punya carport yang kering, kokoh, dan bersih!"
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Tetanggamu iri, mobilnya ikut numpang parkir. Habis ini, mau kita rancang apa?"
+  }
+ ]
+}

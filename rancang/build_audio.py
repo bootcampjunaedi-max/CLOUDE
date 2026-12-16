@@ -22,9 +22,14 @@ def trim(x, thr=0.012, keep=0.04):
     return x[a:b]
 
 
+NARASI = naskah.get("narasi", True)
 clips = []
-for i in range(len(naskah["baris"])):
-    clips.append(trim(load(os.path.join(folder, "vo", f"l{i+1:02d}.mp3"))))
+for i, b in enumerate(naskah["baris"]):
+    if NARASI:
+        clips.append(trim(load(os.path.join(folder, "vo", f"l{i+1:02d}.mp3"))))
+    else:  # tanpa narasi: durasi baca teks ~2,5 kata/detik + jeda
+        d = max(2.8, len(b["teks"].split()) / 2.5 + 0.45)
+        clips.append(np.zeros(int(d * SR)))
 
 lines, t = [], LEAD
 for i, c in enumerate(clips):
@@ -41,12 +46,12 @@ N = int(total * SR)
 vo = np.zeros(N)
 for ln, c in zip(lines, clips):
     i = int(ln["start"] * SR); vo[i:i + len(c)] += c[:N - i]
-vo *= 0.9 / np.abs(vo).max()
+vo *= 0.9 / max(1e-9, np.abs(vo).max())
 
 hop = SR // FPS
 nf = int(total * FPS)
 env = np.array([np.sqrt(np.mean(vo[k * hop:(k + 1) * hop] ** 2)) for k in range(nf)])
-env = np.clip(env / (np.percentile(env[env > 0.01], 90) + 1e-9), 0, 1)
+env = np.clip(env / (np.percentile(env[env > 0.01], 90) + 1e-9), 0, 1) if np.any(env > 0.01) else env * 0
 
 
 def place(buf, sig, st):
@@ -97,7 +102,7 @@ for b in range(nb):
             for m in ch: place(music, tone(mtof(m), beat * 4, 0.04, 0.5, (1, .15)), tb)
             place(music, tone(mtof(ch[0] - 24), beat * 4, 0.18, 0.8, (1, .1)), tb)
         place(music, tone(mtof(ch[(ib) % 3] + 12), 0.6, 0.06, 4), tb)
-music *= 0.26 / np.abs(music).max()
+music *= (0.26 if NARASI else 0.42) / np.abs(music).max()
 act = (np.abs(vo) > 0.02).astype(float)
 cs = np.concatenate([[0], np.cumsum(act)]); w = int(0.25 * SR)
 ar = np.arange(N); act = (cs[np.clip(ar + w // 2, 0, N)] - cs[np.clip(ar - w // 2, 0, N)]) / w

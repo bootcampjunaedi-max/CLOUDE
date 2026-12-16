@@ -1,0 +1,71 @@
+{
+ "no": 10,
+ "judul": "Kamu pengin bikin kos 10 kamar?",
+ "narasi": false,
+ "baris": [
+  {
+   "jenis": "hook",
+   "teks": "Kamu pengin bikin kos sepuluh kamar? Siap-siap gagal empat kali dulu."
+  },
+  {
+   "jenis": "bangun",
+   "teks": "Pertama, kamu bangun sepuluh kamar, semuanya nyambung ke satu keran PDAM."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi jam enam pagi, semua mandi bareng, airnya cuma netes."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya satu pipa kecil dibagi ke sepuluh keran, tekanannya langsung anjlok."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang toren di atas plus pipa induk yang lebih besar."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi tiap malam listrik jeglek, dan semua anak kos saling tuduh."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya sepuluh kamar numpang satu meteran, dayanya nggak kuat."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang meteran token sendiri di tiap kamar."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi baru setahun, kamar mandi bawah mampet dan bau."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya septic tank rumahan nggak dirancang buat sepuluh orang."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu bikin septic tank komunal yang lebih besar plus sumur resapan."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi anak kos komplain kamarnya pengap kayak oven."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya udara panas naik dan terjebak di langit-langit tanpa jalan keluar."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu tambah ventilasi di bagian atas dinding tiap kamar."
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Selamat, kamu punya kos sepuluh kamar yang airnya deras dan adem!"
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Tetanggamu iri, rumahnya mau dijadiin kos juga. Habis ini, mau kita rancang apa?"
+  }
+ ]
+}
