@@ -1,0 +1,71 @@
+{
+ "no": 19,
+ "judul": "Kamu pengin air mancur di taman depan?",
+ "narasi": false,
+ "baris": [
+  {
+   "jenis": "hook",
+   "teks": "Kamu pengin air mancur di taman depan? Siap-siap gagal empat kali dulu."
+  },
+  {
+   "jenis": "bangun",
+   "teks": "Pertama, kamu pasang kolam kecil dan pompa, airnya langsung menari."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi seminggu kemudian, pompanya mati dan bau gosong."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya airnya menguap sampai habis, dan pompa yang jalan tanpa air jadi kepanasan."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang sensor level air yang mematikan pompa saat air kurang."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi airnya berubah hijau kayak sup bayam."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya sinar matahari penuh dan air tanpa saringan bikin alga tumbuh subur."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu tambah filter sirkulasi dan pohon peneduh."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi terasmu basah terus kena cipratan."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya semburannya tinggi, angin membawa cipratan keluar kolam."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pakai mangkuk kolam yang lebih lebar."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi air mancurnya makin lama makin lemah."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya daun kering menyumbat lubang hisap pompa."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang saringan di depan pompa."
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Selamat, kamu punya air mancur yang jernih dan nggak bikin repot!"
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Tetanggamu iri, tiap sore ngelamun di depan pagarmu. Habis ini, mau kita rancang apa?"
+  }
+ ]
+}

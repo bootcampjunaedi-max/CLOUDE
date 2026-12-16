@@ -1,0 +1,71 @@
+{
+ "no": 21,
+ "judul": "Kamu pengin kandang ayam 1.000 ekor di belakang rumah?",
+ "narasi": false,
+ "baris": [
+  {
+   "jenis": "hook",
+   "teks": "Kamu pengin kandang ayam seribu ekor di belakang rumah? Siap-siap gagal empat kali dulu."
+  },
+  {
+   "jenis": "bangun",
+   "teks": "Pertama, kamu bikin kandang rapat beratap rendah."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi siang hari, ayam-ayammu megap-megap kepanasan."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya ayam nggak bisa berkeringat, panas tubuhnya dibuang lewat napas."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu tinggikan atap dan pasang ventilasi supaya udara panas keluar."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi tetangga protes, baunya sampai ke dapur mereka."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya kotoran ayam melepas gas amonia yang terbawa angin."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu beri jarak dari rumah tetangga dan pasang tirai di sisi kandang."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi kotoran menumpuk, lantainya becek dan bau."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya kotoran jatuh ke lantai yang sama tempat ayam berdiri."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu bikin kandang panggung, kotorannya jatuh lewat celah lantai."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi pakannya cepat habis, padahal ayamnya nggak gemuk."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya tikus ikut makan dari tempat pakan di lantai."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu gantung tempat pakannya supaya tikus nggak bisa naik."
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Selamat, kamu punya kandang seribu ayam yang sejuk dan rapi!"
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Tetanggamu iri, tiap pagi minta telur. Habis ini, mau kita rancang apa?"
+  }
+ ]
+}

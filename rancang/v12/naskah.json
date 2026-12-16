@@ -1,0 +1,71 @@
+{
+ "no": 12,
+ "judul": "Kamu pengin tangga putar ke loteng?",
+ "narasi": false,
+ "baris": [
+  {
+   "jenis": "hook",
+   "teks": "Kamu pengin tangga putar ke loteng? Siap-siap gagal empat kali dulu."
+  },
+  {
+   "jenis": "bangun",
+   "teks": "Pertama, kamu pasang tangga putar besi, hemat tempat dan estetik."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi tiap dinaikin, tangganya goyang kayak naik perahu."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya semua beban bertumpu di satu tiang tengah yang nggak diikat kuat."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu angkur tiang tengahnya ke lantai dan ke balok atas."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi tiap naik, kepalamu kepentok plafon."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya lubang di plafon terlalu kecil, ruang di atas kepala kurang."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu perlebar lubangnya supaya ada ruang bebas sekitar dua meter di atas anak tangga."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi pas pakai kaus kaki, kamu kepeleset di anak tangga."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya pelat besi yang halus nyaris nggak punya gesekan."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu tempel permukaan antislip di tiap anak tangga."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi keponakanmu hampir jatuh lewat celah di sisi tangga."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya jarak antarjeruji railing terlalu lebar, badan anak kecil bisa lolos."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang railing yang rapat, celahnya nggak lebih dari sepuluh sentimeter."
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Selamat, kamu punya tangga putar yang kokoh dan aman!"
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Tetanggamu iri, tiap hari minta foto di tanggamu. Habis ini, mau kita rancang apa?"
+  }
+ ]
+}
