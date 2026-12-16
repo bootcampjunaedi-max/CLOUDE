@@ -1,0 +1,71 @@
+{
+ "no": 37,
+ "judul": "Kamu pengin lapangan futsal di halaman belakang?",
+ "narasi": false,
+ "baris": [
+  {
+   "jenis": "hook",
+   "teks": "Kamu pengin lapangan futsal di halaman belakang? Siap-siap gagal empat kali dulu."
+  },
+  {
+   "jenis": "bangun",
+   "teks": "Pertama, kamu gelar rumput sintetis langsung di atas tanah."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi habis hujan, lapangannya becek kayak sawah."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya tanahnya padat, air hujan nggak bisa meresap."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu bikin lapisan drainase dari kerikil dan pipa di bawah rumput."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi bolanya selalu berakhir di genteng tetangga."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya tendangan keras bisa melambung jauh lebih tinggi dari pagarmu."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang jaring tinggi di sekeliling lapangan."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi siang hari, rumputnya panas sampai tembus ke sepatu."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya rumput sintetis dari plastik, menyerap panas dan nggak menguapkan air seperti rumput asli."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang sprinkler buat mendinginkan rumput sebelum main."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi main malam, bolanya nggak kelihatan."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya lampu taman biasa terlalu redup dan menyilaukan."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang lampu sorot terarah dari tiang tinggi."
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Selamat, kamu punya lapangan futsal pribadi!"
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Tetanggamu iri, tiap sore ikut main dan minta jadi kiper. Habis ini, mau kita rancang apa?"
+  }
+ ]
+}

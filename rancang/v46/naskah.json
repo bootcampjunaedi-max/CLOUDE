@@ -1,0 +1,71 @@
+{
+ "no": 46,
+ "judul": "Kamu pengin lapangan badminton di halaman?",
+ "narasi": false,
+ "baris": [
+  {
+   "jenis": "hook",
+   "teks": "Kamu pengin lapangan badminton di halaman? Siap-siap gagal empat kali dulu."
+  },
+  {
+   "jenis": "bangun",
+   "teks": "Pertama, kamu cat garis lapangan dan pasang net di halaman."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi tiap smes, koknya melenceng ke mana-mana."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya kok sangat ringan, angin sedikit saja bisa membelokkan arahnya."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu bangun dinding penahan angin di sisi lapangan."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi kamu terpeleset waktu ngejar kok."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya lantai keramiknya licin, apalagi kena debu dan keringat."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang lantai khusus olahraga yang nggak licin."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi habis hujan, lapangannya tergenang berhari-hari."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya lantainya rata, air nggak punya jalan keluar."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu bikin lantai sedikit miring ke saluran di pinggir."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi main malam, kokmu hilang di kegelapan."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya lampu tepat di atas lapangan bikin silau saat kamu mendongak."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang lampu di samping lapangan, bukan di atas."
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Selamat, kamu punya lapangan badminton pribadi!"
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Tetanggamu iri, tiap malam ngajak main ganda. Habis ini, mau kita rancang apa?"
+  }
+ ]
+}

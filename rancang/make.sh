@@ -2,7 +2,7 @@
 # usage: ./make.sh v10 NamaFile  -> renders frames, muxes, verifies
 v=$1; name=$2
 N=$(python -c "import json;print(round(json.load(open('$v/timeline.json'))['total']*30))")
-rm -rf $v/frames; a=$((N/3)); b=$((2*N/3))
+a=$((N/3)); b=$((2*N/3))
 node render.mjs $v frames 0 $a </dev/null >$v/r1.log 2>&1 &
 node render.mjs $v frames $a $b </dev/null >$v/r2.log 2>&1 &
 node render.mjs $v frames $b $N </dev/null >$v/r3.log 2>&1 &
