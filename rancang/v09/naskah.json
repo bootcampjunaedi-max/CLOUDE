@@ -1,0 +1,22 @@
+{
+  "no": 9,
+  "judul": "Kamu pengin atap tembus cahaya di dapur?",
+  "baris": [
+    {"tag": "excited",    "jenis": "hook",    "teks": "Kamu pengin dapur terang tanpa lampu? Pasang atap tembus cahaya! Tapi siap-siap gagal empat kali."},
+    {"tag": "cheerful",   "jenis": "bangun",  "teks": "Pertama, kamu ganti genteng dapur pakai atap bening. Terang banget, tetangga sampai melongo."},
+    {"tag": "panicked",   "jenis": "masalah", "teks": "Tapi jam dua belas siang, dapurmu jadi sauna. Masak sayur bayam, kamu yang ikut matang."},
+    {"tag": "curious",    "jenis": "kenapa",  "teks": "Soalnya cahaya matahari masuk lewat atap, jadi panas, dan panasnya terjebak di dalam."},
+    {"tag": "confident",  "jenis": "solusi",  "teks": "Jadi kamu pakai atap berlapis penahan panas, plus ventilasi di atas buat buang udara panas."},
+    {"tag": "worried",    "jenis": "masalah", "teks": "Tapi pas hujan pertama, air netes tepat ke wajan."},
+    {"tag": "thoughtful", "jenis": "kenapa",  "teks": "Soalnya atap memuai kena panas, sambungannya merenggang."},
+    {"tag": "satisfied",  "jenis": "solusi",  "teks": "Jadi kamu pasang karet seal di setiap sambungan."},
+    {"tag": "disgusted",  "jenis": "masalah", "teks": "Tapi tiga bulan kemudian, atapmu hijau berlumut. Dapur terang jadi remang-remang."},
+    {"tag": "explaining", "jenis": "kenapa",  "teks": "Soalnya atapnya terlalu landai. Air dan debu diam di situ, jadi kasur empuk buat lumut."},
+    {"tag": "proud",      "jenis": "solusi",  "teks": "Jadi kamu bikin atapnya lebih miring, biar air langsung meluncur ke talang."},
+    {"tag": "shouting",   "jenis": "masalah", "teks": "Tapi tiap hujan deras, bunyinya kayak konser drum. Ngobrol pun harus teriak."},
+    {"tag": "explaining", "jenis": "kenapa",  "teks": "Soalnya atapnya tipis dan ringan, gampang bergetar dihantam air hujan."},
+    {"tag": "relieved",   "jenis": "solusi",  "teks": "Jadi kamu tambah lapisan peredam di bawah atap."},
+    {"tag": "happy",      "jenis": "penutup", "teks": "Selamat, kamu punya dapur terang, adem, dan nggak berisik!"},
+    {"tag": "laughs",     "jenis": "penutup", "teks": "Tetanggamu sampai iri, tiap sore numpang masak. Habis ini, mau kita rancang apa?"}
+  ]
+}
