@@ -1,0 +1,6 @@
+frames/
+preview/
+check/
+*.png
+__pycache__/
+.env
