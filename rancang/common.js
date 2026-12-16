@@ -138,12 +138,70 @@ export function netWall(w, h, color = '#e9eef2') { // grid of thin bars
   return g;
 }
 
+// ------------------------------------------------------------------ dunia di sekitar diorama
+function buildWorld(scene, O, gw, gd, clear) {
+  const r = E.rng(77);
+  O.world = new THREE.Group(); scene.add(O.world);
+  const meadow = new THREE.Mesh(new THREE.CircleGeometry(160, 40), mat('#8fd17a')); meadow.rotation.x = -Math.PI / 2; meadow.position.y = -2.9; meadow.receiveShadow = true; O.world.add(meadow);
+  // bukit jauh
+  for (let i = 0; i < 26; i++) {
+    const a = i / 26 * Math.PI * 2 + r() * 0.2, R = 55 + r() * 35;
+    const h = ico(8 + r() * 10, ['#6fbf62', '#5fae58', '#7fca6a', '#86b8d8'][i % 4 === 3 ? 3 : i % 3], 1);
+    h.scale.y = 0.45 + r() * 0.3; h.position.set(Math.cos(a) * R, -2.9, Math.sin(a) * R); h.castShadow = false; O.world.add(h);
+  }
+  // pohon di sekeliling
+  for (let i = 0; i < 46; i++) {
+    const a = r() * Math.PI * 2, R = Math.max(gw, gd) * 0.75 + 3 + r() * 22;
+    const tr = tree(Math.cos(a) * R, Math.sin(a) * R, 0.9 + r() * 0.9, ['#4fae4a', '#3f9c45', '#66bb55', '#8cc84b'][i % 4]);
+    tr.position.y = -2.9; tr.rotation.y = r() * 6; O.world.add(tr);
+  }
+  // awan
+  O.clouds = [];
+  for (let i = 0; i < 12; i++) {
+    const c = new THREE.Group(); const n = 3 + Math.floor(r() * 3);
+    for (let j = 0; j < n; j++) { const p = ico(1.2 + r() * 1.3, '#ffffff', 1); p.position.set(j * 1.5 - n * 0.7, r() * 0.6, r() * 0.8); p.scale.y = 0.7; p.castShadow = false; p.receiveShadow = false; c.add(p); }
+    c.userData = { x: (r() - 0.5) * 90, v: 0.25 + r() * 0.35 };
+    c.position.set(c.userData.x, 16 + r() * 10, -25 - r() * 45); O.world.add(c); O.clouds.push(c);
+  }
+  // burung
+  O.birds = [];
+  for (let i = 0; i < 4; i++) {
+    const b = new THREE.Group();
+    [-1, 1].forEach(sd => { const w = box(0.5, 0.03, 0.18, '#2b2b35'); w.geometry.translate(sd * 0.25, 0, 0); b.add(w); });
+    O.world.add(b); O.birds.push(b);
+  }
+  // rumput, bunga & batu di tepi tanah diorama (pita 0,8 m) + zona tambahan
+  const inClear = (x, z) => clear.some(([x0, z0, x1, z1]) => x > x0 && x < x1 && z > z0 && z < z1);
+  const tuftGeo = new THREE.ConeGeometry(0.035, 0.12, 4);
+  const tufts = new THREE.InstancedMesh(tuftGeo, mat('#5cb84e'), 900); let ti = 0;
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+  for (let i = 0; i < 4000 && ti < 900; i++) {
+    const x = (r() - 0.5) * (gw - 0.2), z = (r() - 0.5) * (gd - 0.2);
+    const edge = Math.min(gw / 2 - Math.abs(x), gd / 2 - Math.abs(z));
+    if (edge > 0.8 || inClear(x, z)) continue;
+    for (let k = 0; k < 3 && ti < 900; k++) {
+      e.set((r() - 0.5) * 0.5, r() * 3, (r() - 0.5) * 0.5); q.setFromEuler(e);
+      m4.compose(new THREE.Vector3(x + (r() - 0.5) * 0.12, 0.07, z + (r() - 0.5) * 0.12), q, new THREE.Vector3(1, 0.7 + r() * 0.8, 1));
+      tufts.setMatrixAt(ti++, m4);
+    }
+  }
+  tufts.count = ti; tufts.castShadow = false; tufts.receiveShadow = true; scene.add(tufts);
+  for (let i = 0; i < 400; i++) {
+    const x = (r() - 0.5) * (gw - 0.3), z = (r() - 0.5) * (gd - 0.3);
+    const edge = Math.min(gw / 2 - Math.abs(x), gd / 2 - Math.abs(z));
+    if (edge > 0.7 || inClear(x, z) || r() > 0.25) continue;
+    if (r() < 0.6) { const f = new THREE.Group(); const st = cyl(0.012, 0.012, 0.18, '#3f8f3a', 4); st.position.y = 0.09; f.add(st); const bl = ico(0.05, ['#ff6fa3', '#ffd23f', '#ffffff', '#b07cff'][i % 4]); bl.position.y = 0.19; f.add(bl); f.position.set(x, 0, z); scene.add(f); }
+    else { const s = ico(0.07 + r() * 0.08, '#b8b2a8'); s.scale.y = 0.5; s.position.set(x, 0.02, z); scene.add(s); }
+  }
+}
+
 // ------------------------------------------------------------------ runner
 export function makeVideo(spec) {
   const build = (ctx) => {
     const { scene } = ctx; const O = {};
     const G = spec.ground || {};
     O.ground = E.groundBlock(G.w || 13, G.d || 10.5, G.layers); scene.add(O.ground);
+    buildWorld(scene, O, G.w || 13, G.d || 10.5, spec.clear || []);
     O.owner = E.person(spec.ownerLook || { shirt: '#ff7a59', pants: '#2f4a7a' }); scene.add(O.owner.g);
     O.neighbor = E.person({ shirt: '#8e6cff', pants: '#3b3b3b', hair: '#5a3a1a', skin: '#e8b48a' }); scene.add(O.neighbor.g);
     const F = spec.fence || { x: 5.0, z0: -5.0, z1: 5.0 };
@@ -151,6 +209,8 @@ export function makeVideo(spec) {
     const nseg = Math.round((F.z1 - F.z0) / 1.15);
     for (let i = 0; i < nseg; i++) { const b = box(0.35, 2.0, (F.z1 - F.z0) / nseg, i % 2 ? '#d98a6a' : '#cf7c5c'); b.position.set(F.x, 1.0, F.z0 + (i + 0.5) * (F.z1 - F.z0) / nseg); O.fence.add(b); }
     const cap = box(0.5, 0.12, F.z1 - F.z0 + 0.2, '#b9b2a6'); cap.position.set(F.x, 2.06, (F.z0 + F.z1) / 2); O.fence.add(cap);
+    for (let i = 0; i <= nseg; i++) { const z = F.z0 + i * (F.z1 - F.z0) / nseg; const pl = box(0.48, 2.25, 0.32, '#bf6e50'); pl.position.set(F.x, 1.12, z); O.fence.add(pl); const pc = box(0.58, 0.1, 0.42, '#a9a296'); pc.position.set(F.x, 2.28, z); O.fence.add(pc); }
+    for (let i = 0; i < nseg; i++) for (let r = 0; r < 4; r++) { const ln = box(0.37, 0.025, (F.z1 - F.z0) / nseg - 0.34, '#e8a487'); ln.position.set(F.x, 0.4 + r * 0.42, F.z0 + (i + 0.5) * (F.z1 - F.z0) / nseg); ln.castShadow = false; O.fence.add(ln); }
     O.neighborAt = [F.x + 0.8, 0.75, (F.z0 + F.z1) / 2 * 0 + (F.nz ?? 0.5)];
     // sun
     O.sun = new THREE.Group(); O.sun.position.set(...(spec.sunAt || [-5.5, 12, -5]));
@@ -183,7 +243,7 @@ export function makeVideo(spec) {
     // generic beats
     if (n === 2) S.neighbor = { pose: 'shocked', rot: -1.2 };
     if (n === 15) { S.owner.pose = 'cheer'; S.confetti = prog(lt, 0.1, 3.5); S.neighbor = { pose: 'shocked', rot: -1.2 }; }
-    if (n === 16) { S.owner.pose = 'cheer'; S.neighbor = { pose: 'envy', rot: -1.2 }; S.crane = eio(prog(lt, d * 0.42, d - 0.2)); S.bigText = lt > d * 0.42 ? 'Habis ini,<br>mau kita <span style="color:#ffd23f">rancang</span> apa?' : null; }
+    if (n === 16) { S.owner.pose = 'cheer'; S.neighbor = { pose: 'envy', rot: -1.2 }; S.crane = eio(prog(lt, d * 0.35, d + 1.2)) * 0.8; }
     if (PROB_LINES.includes(n)) S.owner.pose = 'panic';
     if ([4, 7, 10, 13].includes(n)) S.owner.pose = 'scratch';
     if (FIX_LINES.includes(n)) S.owner.pose = 'relieved';
@@ -193,12 +253,19 @@ export function makeVideo(spec) {
     spec.apply && spec.apply(S, O, n, lt, t, d, ctx);
 
     // people
-    const ow = S.owner; O.owner.g.visible = !ow.hidden; O.owner.g.position.set(...ow.at); O.owner.g.rotation.y = ow.rot || 0; E.pose(O.owner, ow.pose, t, ow);
-    if (S.neighbor) { const nb = S.neighbor; O.neighbor.g.visible = true; O.neighbor.g.position.set(...(nb.at || O.neighborAt)); O.neighbor.g.rotation.y = nb.rot ?? -1.2; E.pose(O.neighbor, nb.pose, lt, nb); }
+    const ow = S.owner; O.owner.g.visible = !ow.hidden; O.owner.g.position.set(...ow.at); O.owner.g.rotation.y = ow.rot || 0; E.pose(O.owner, ow.pose, t * 0.7, ow);
+    if (S.neighbor) { const nb = S.neighbor; O.neighbor.g.visible = true; O.neighbor.g.position.set(...(nb.at || O.neighborAt)); O.neighbor.g.rotation.y = nb.rot ?? -1.2; E.pose(O.neighbor, nb.pose, lt * 0.8, nb); }
     else O.neighbor.g.visible = false;
     // sky / light
     const day = new THREE.Color(S.sky || (S.rain > 0.3 ? '#8fa3b8' : '#bfe6ff'));
-    ctx.scene.background.copy(S.micro ? new THREE.Color('#1b2440') : day.lerp(new THREE.Color('#1a2140'), S.night));
+    const bg = S.micro ? new THREE.Color('#1b2440') : day.lerp(new THREE.Color('#1a2140'), S.night);
+    ctx.scene.background.copy(bg);
+    const topC = bg.clone().lerp(new THREE.Color(S.night > 0.5 || S.micro ? '#0b1030' : '#3a9cff'), S.micro ? 0.4 : 0.45);
+    const botC = bg.clone().lerp(new THREE.Color('#ffffff'), S.night > 0.5 || S.micro ? 0.05 : 0.5);
+    ctx.sky.material.uniforms.top.value.copy(topC); ctx.sky.material.uniforms.bot.value.copy(botC);
+    ctx.scene.fog.color.copy(botC);
+    O.world.visible = !S.micro; O.clouds.forEach((c, i) => { c.position.x = c.userData.x + ((t * c.userData.v) % 60) - 30; });
+    O.birds.forEach((b, i) => { const a = t * 0.12 + i * 2.1; b.position.set(Math.cos(a) * (18 + i * 3), 11 + i * 1.3 + Math.sin(t + i), Math.sin(a) * (14 + i * 2) - 8); b.rotation.y = -a; b.children.forEach((w, j) => w.rotation.z = (j ? -1 : 1) * (0.3 + 0.5 * Math.sin(t * 9 + i))); b.visible = S.night < 0.5 && S.rain < 0.3; });
     ctx.sun.intensity = (S.rain > 0.3 ? 0.9 : 2.2) * (1 - 0.85 * S.night);
     ctx.hemi.intensity = (S.rain > 0.3 ? 0.8 : 1.1) * (1 - 0.6 * S.night);
     O.sun.visible = S.sun && S.rain < 0.3 && S.night < 0.5; O.sun.rotation.z = t * 0.4;
@@ -236,28 +303,26 @@ export function makeVideo(spec) {
     const k = eio(p) * (push ?? 0.12);
     const pos = new THREE.Vector3(...cp), tgt = new THREE.Vector3(...ct);
     pos.lerp(tgt, k);
+    { const ang = (eio(p) - 0.5) * (shot.orbit ?? 0.1); const dx = pos.x - tgt.x, dz = pos.z - tgt.z; pos.x = tgt.x + dx * Math.cos(ang) - dz * Math.sin(ang); pos.z = tgt.z + dx * Math.sin(ang) + dz * Math.cos(ang); }
     if (S.crane > 0) { pos.lerp(new THREE.Vector3(7, 26, 16), S.crane); tgt.lerp(new THREE.Vector3(0, 0, 0), S.crane); }
     camera.position.copy(pos); camera.fov = fov || 48; camera.updateProjectionMatrix(); camera.lookAt(tgt); camera.updateMatrixWorld();
     // overlay
-    E.setTitle(shot.title[0], shot.title[1], popIn(lt, 0, 0.3));
+    E.setTitle(shot.title[0], shot.title[1], n === 1 ? 1 : popIn(lt, 0.05, 0.5));
+    E.setFlash(n === 1 ? 0 : 0.45 * Math.max(0, 1 - lt / 0.3));
     const fails = PROB_LINES.filter(c => n > c || (n === c && lt > 0.3)).length;
     const flash = PROB_LINES.includes(n) ? Math.max(0, 1 - Math.abs(lt - 0.45) * 4) : 0;
     E.setCounter(fails, 4, n === 1 ? popIn(lt, d * 0.62) : 1, flash);
     E.setBadge(S.badge, S.badge ? popIn(lt, 0.1) : 0);
-    E.setPills(camera, S.pills);
+    E.setPills(camera, S.pills, t);
     E.setBig(S.bigText, S.bigText ? popIn(lt, d * 0.42 + 0.1, 0.5) : 0);
-    const sents = line.teks.match(/[^.!?]+[.!?]+/g) || [line.teks];
-    const tot = sents.reduce((a, s) => a + s.length, 0); let acc = 0, cur = sents[0];
-    const span = Math.max(1, d - 0.35);
-    for (const s of sents) { if (lt <= (acc + s.length) / tot * span) { cur = s; break; } acc += s.length; cur = s; }
-    E.setCaption(cur.trim(), S.bigText ? 0 : 1);
+    E.setCaption(line.words, lt, S.bigText ? 0 : 1);
   };
   return { build, frame };
 }
 
 // convenience: pill
-export const pill = (text, at, dx, dy, lt, t0 = 0.5) => ({ text, at, dx, dy, k: popIn(lt, t0) });
-export const shout = (text, at, lt, t0 = 0.3, rot = -8, dx = 0, dy = 0) => ({ kind: 'shout', text, at, dx, dy, rot, k: popIn(lt, t0) });
+export const pill = (text, at, dx, dy, lt, t0 = 0.5) => ({ text, at, dx, dy, k: popIn(lt, t0 * 1.15 + 0.15, 0.5) });
+export const shout = (text, at, lt, t0 = 0.3, rot = -8, dx = 0, dy = 0) => ({ kind: 'shout', text, at, dx, dy, rot, k: popIn(lt, t0 * 1.15 + 0.1, 0.45) });
 export const arr = (c, from, to, k = 1, r = 0.08) => ({ c, from, to, k, r });
 export const BLUE = '#2d8cff', YELLOW = '#ffc400', RED = '#ff4b3a', GREEN = '#2fbf5a', GRAY = '#9aa3ad';
 

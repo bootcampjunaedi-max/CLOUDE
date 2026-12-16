@@ -41,6 +41,47 @@ const spec = {
     O.shuttle = new THREE.Group(); const sb = ico(0.07, '#ffffff', 1); O.shuttle.add(sb); const sk = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.18, 8, 1, true), mat('#f4f4f4', { side: THREE.DoubleSide })); sk.position.y = 0.12; O.shuttle.add(sk); scene.add(O.shuttle);
     O.friend = C.person({ shirt: '#ffd23f', pants: '#222', hair: '#3a2a1a' }); scene.add(O.friend.g);
     O.held = C.sign('BADMINTON', 1.2, 0.4); O.owner.root.add(O.held); O.held.position.set(0, 2.25, 0.1);
+    // detail rumah: jendela, pintu, AC, lampu teras
+    const FZ = -2.0;
+    const win = (x) => { const g = new THREE.Group(); g.position.set(x, 1.65, FZ + 0.02);
+      const fr = box(1.25, 1.0, 0.08, '#ffffff'); g.add(fr);
+      const gl = box(1.05, 0.8, 0.1, '#9fd4ff', { emissive: '#cfeaff', emissiveIntensity: 0.15 }); g.add(gl);
+      const mv = box(0.06, 0.8, 0.12, '#ffffff'); g.add(mv); const mh = box(1.05, 0.06, 0.12, '#ffffff'); g.add(mh);
+      const sill = box(1.4, 0.08, 0.22, '#d8d2c6'); sill.position.set(0, -0.54, 0.08); g.add(sill);
+      const sh = box(0.12, 1.0, 0.04, '#3f7fd6'); [-0.72, 0.72].forEach(sx => { const s2 = sh.clone(); s2.position.set(sx, 0, 0.04); g.add(s2); });
+      scene.add(g); };
+    [-3.6, -1.6, 2.4].forEach(win);
+    const door = new THREE.Group(); door.position.set(0.45, 0, FZ + 0.02); scene.add(door);
+    const df = box(1.1, 2.25, 0.08, '#ffffff'); df.position.y = 1.12; door.add(df);
+    const dl = box(0.92, 2.1, 0.12, '#a0623a'); dl.position.y = 1.05; door.add(dl);
+    [0.55, 1.45].forEach(y => { const p = box(0.7, 0.6, 0.14, '#b8744a'); p.position.y = y; door.add(p); });
+    const knob = ico(0.05, '#ffd23f'); knob.position.set(0.32, 1.05, 0.1); door.add(knob);
+    const step = box(1.4, 0.12, 0.5, '#cfc8bc'); step.position.set(0, 0.06, 0.25); door.add(step);
+    const ac = box(0.9, 0.32, 0.25, '#f4f4f4'); ac.position.set(2.4, 2.6, FZ + 0.14); scene.add(ac);
+    const acg = box(0.7, 0.05, 0.27, '#cfd6dc'); acg.position.set(2.4, 2.5, FZ + 0.14); scene.add(acg);
+    const pl = box(0.25, 0.15, 0.25, '#ffd23f', { emissive: '#fff2a0', emissiveIntensity: 0.5 }); pl.position.set(0.45, 2.55, FZ + 0.14); scene.add(pl);
+    // pot tanaman di depan rumah
+    [-4.3, -2.6, 1.5, 3.4].forEach((x, i) => { const g = new THREE.Group(); g.position.set(x, 0, FZ + 0.4);
+      const pot = cyl(0.22, 0.16, 0.35, ['#d9653b', '#e8e2d4', '#d9653b', '#5b6cff'][i], 8); pot.position.y = 0.17; g.add(pot);
+      const lf = ico(0.32, '#4fae4a', 1); lf.position.y = 0.55; lf.scale.y = 1.2; g.add(lf);
+      if (i % 2) { const fl = ico(0.07, '#ff6fa3'); fl.position.set(0.15, 0.75, 0.12); g.add(fl); }
+      scene.add(g); });
+    // bangku + botol + tabung kok di pinggir lapangan
+    const bench = new THREE.Group(); bench.position.set(3.75, 0, -1.25); bench.rotation.y = -Math.PI / 2; scene.add(bench);
+    const seat = box(1.5, 0.08, 0.42, '#c98a4b'); seat.position.y = 0.45; bench.add(seat);
+    const back = box(1.5, 0.35, 0.06, '#c98a4b'); back.position.set(0, 0.75, -0.2); bench.add(back);
+    [[-0.65, 0.15], [0.65, 0.15], [-0.65, -0.15], [0.65, -0.15]].forEach(([x, z]) => { const l = box(0.06, 0.45, 0.06, '#555'); l.position.set(x, 0.22, z); bench.add(l); });
+    const bottle = cyl(0.06, 0.06, 0.25, '#2d8cff', 8); bottle.position.set(-0.4, 0.62, 0); bench.add(bottle);
+    const tube = cyl(0.07, 0.07, 0.55, '#18b36b', 8); tube.rotation.z = Math.PI / 2; tube.position.set(0.3, 0.56, 0.05); bench.add(tube);
+    const towel = box(0.4, 0.03, 0.3, '#ff6fa3'); towel.position.set(-0.05, 0.5, 0); bench.add(towel);
+    // raket di tangan kanan pemain
+    const racket = (col) => { const g = new THREE.Group();
+      const h = cyl(0.02, 0.02, 0.35, '#333', 6); h.position.y = -0.17; g.add(h);
+      const head = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.018, 6, 16), mat(col)); head.scale.y = 1.3; head.position.y = -0.52; g.add(head);
+      const str = new THREE.Mesh(new THREE.CircleGeometry(0.14, 14), mat('#ffffff', { transparent: true, opacity: 0.45, side: THREE.DoubleSide })); str.scale.y = 1.3; str.position.y = -0.52; g.add(str);
+      g.rotation.x = Math.PI; g.position.y = -0.62; return g; };
+    O.rk1 = racket('#ff4b3a'); O.owner.armR.add(O.rk1);
+    O.rk2 = racket('#2d8cff'); O.friend.armR.add(O.rk2);
   },
   shots: [
     { title: ['RANCANG', 'Lapangan *BADMINTON*?'], cam: [[5, 5, 13], [0, 0.8, 1.8], 46, 0.25] },
@@ -62,7 +103,7 @@ const spec = {
   ],
   apply(S, O, n, lt, t, d) {
     const f1 = fixK(n, lt, 0), f2 = fixK(n, lt, 1), f3 = fixK(n, lt, 2), f4 = fixK(n, lt, 3);
-    O.held.visible = n === 1;
+    O.held.visible = n === 1; O.rk1.visible = n > 1 && n !== 6;
     const built = n === 1 ? 0 : n === 2 ? eo(prog(lt, 0.2, 1.4)) : 1;
     O.courtG.visible = built > 0.01; O.net.scale.y = Math.max(0.001, built);
     O.wall.visible = f1 > 0.01; O.wall.scale.y = Math.max(0.001, f1);
@@ -79,7 +120,7 @@ const spec = {
     O.friend.g.visible = built >= 1; O.friend.g.position.set(1.8, 0.1, CCZ); O.friend.g.rotation.y = -Math.PI / 2;
     C.pose(O.friend, n >= 15 ? 'cheer' : 'point', t + 1);
     // shuttle path between players (owner at -1.8, friend at 1.8)
-    let k = (t * 0.55) % 1, dir = Math.floor(t * 0.55) % 2 ? -1 : 1;
+    let k = (t * 0.42) % 1, dir = Math.floor(t * 0.42) % 2 ? -1 : 1;
     let sx = dir * (-1.6 + 3.2 * k), sy = 1.9 + Math.sin(k * Math.PI) * 1.6, sz = CCZ;
     const windy = n === 3 || n === 4;
     if (windy) { sz = CCZ + k * k * 3.4; }

@@ -1,7 +1,7 @@
 {
  "no": 46,
  "judul": "Kamu pengin lapangan badminton di halaman?",
- "narasi": false,
+ "narasi": true,
  "baris": [
   {
    "jenis": "hook",
@@ -65,7 +65,7 @@
   },
   {
    "jenis": "penutup",
-   "teks": "Tetanggamu iri, tiap malam ngajak main ganda. Habis ini, mau kita rancang apa?"
+   "teks": "Tetanggamu iri, tiap malam ngajak main ganda."
   }
  ]
 }

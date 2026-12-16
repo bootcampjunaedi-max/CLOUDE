@@ -4,7 +4,7 @@ import numpy as np
 
 folder = sys.argv[1]
 SR, FPS = 48000, 30
-LEAD, GAP, TAIL = 0.35, 0.12, 2.2
+INTRO, LEAD, GAP, HOLD = 3.0, 0.25, 0.85, 0.6  # intro seragam 3 dtk, jeda antar-baris lebih lega
 naskah = json.load(open(os.path.join(folder, "naskah.json"), encoding="utf-8"))
 rng = np.random.default_rng(3)
 
@@ -17,35 +17,57 @@ def load(p):
 
 def trim(x, thr=0.012, keep=0.04):
     idx = np.where(np.abs(x) > thr)[0]
-    if len(idx) == 0: return x
+    if len(idx) == 0: return x, 0.0
     a = max(0, idx[0] - int(keep * SR)); b = min(len(x), idx[-1] + int(keep * 2 * SR))
-    return x[a:b]
+    return x[a:b], a / SR
+
+
+def words_of(js, off):
+    """alignment per huruf -> [[kata, mulai, selesai]] relatif ke awal klip yang sudah di-trim"""
+    if not os.path.exists(js): return []
+    a = json.load(open(js, encoding="utf-8"))["alignment"]
+    out, cur, s0, e0 = [], "", None, None
+    for ch, cs, ce in zip(a["characters"], a["character_start_times_seconds"], a["character_end_times_seconds"]):
+        if ch.isspace():
+            if cur: out.append([cur, round(s0 - off, 3), round(e0 - off, 3)]); cur = ""
+            continue
+        if not cur: s0 = cs
+        cur += ch; e0 = ce
+    if cur: out.append([cur, round(s0 - off, 3), round(e0 - off, 3)])
+    return out
 
 
 NARASI = naskah.get("narasi", True)
-clips = []
+clips, words = [], []
 for i, b in enumerate(naskah["baris"]):
     if NARASI:
-        clips.append(trim(load(os.path.join(folder, "vo", f"l{i+1:02d}.mp3"))))
-    else:  # tanpa narasi: durasi baca teks ~2,5 kata/detik + jeda
+        c, off = trim(load(os.path.join(folder, "vo", f"l{i+1:02d}.mp3")))
+        clips.append(c); words.append(words_of(os.path.join(folder, "vo", f"l{i+1:02d}.json"), off))
+    else:
+        words.append([])  # tanpa narasi: durasi baca teks ~2,5 kata/detik + jeda
         d = max(2.8, len(b["teks"].split()) / 2.5 + 0.45)
         clips.append(np.zeros(int(d * SR)))
 
-lines, t = [], LEAD
+lines, t = [], INTRO + LEAD
 for i, c in enumerate(clips):
     d = len(c) / SR
     b = naskah["baris"][i]
     end = t + d + GAP
-    lines.append({"i": i + 1, "start": round(t, 3), "vo": round(d, 3), "end": round(end, 3), "jenis": b["jenis"], "teks": b["teks"]})
+    lines.append({"i": i + 1, "start": round(t, 3), "vo": round(d, 3), "end": round(end, 3), "jenis": b["jenis"], "teks": b["teks"], "words": words[i]})
     t = end
-total = math.ceil((t + TAIL) * FPS) / FPS
-total = math.ceil(total)  # whole seconds
-lines[-1]["end"] = total
+# outro seragam: klip bersama "Habis ini, mau kita rancang apa? ..."
+outro_c, outro_off = trim(load(os.path.join("shared", "outro.mp3")))
+outro_w = words_of(os.path.join("shared", "outro.json"), outro_off)
+o_start = t + HOLD - GAP
+lines[-1]["end"] = round(o_start, 3)
+o_vo = o_start + 0.7
+total = math.ceil(o_vo + len(outro_c) / SR + 1.8)  # whole seconds
 N = int(total * SR)
 
 vo = np.zeros(N)
 for ln, c in zip(lines, clips):
     i = int(ln["start"] * SR); vo[i:i + len(c)] += c[:N - i]
+i = int(o_vo * SR); vo[i:i + len(outro_c)] += outro_c[:N - i]
 vo *= 0.9 / max(1e-9, np.abs(vo).max())
 
 hop = SR // FPS
@@ -72,7 +94,7 @@ def noise(dur, decay, amp, hp=True):
 
 mtof = lambda m: 440 * 2 ** ((m - 69) / 12)
 music = np.zeros(N)
-bpm = 116; beat = 60 / bpm
+bpm = 100; beat = 60 / bpm  # tempo lebih santai
 mood_of = {"hook": "happy", "bangun": "happy", "solusi": "happy", "masalah": "tense", "kenapa": "tense", "penutup": "warm"}
 prog = {"happy": [[60, 64, 67], [65, 69, 72], [67, 71, 74], [60, 64, 67]],
         "tense": [[57, 60, 64], [57, 60, 64], [53, 57, 60], [52, 56, 59]],
@@ -83,8 +105,9 @@ KICK = 0.5 * np.sin(2 * np.pi * np.cumsum(50 + 90 * np.exp(-tt * 30)) / SR) * np
 nb = int(total / beat) + 1
 for b in range(nb):
     tb = b * beat
+    if tb < INTRO - 0.3: continue
     ln = next((l for l in lines if l["start"] - LEAD <= tb < l["end"]), lines[-1])
-    mood = mood_of[ln["jenis"]]
+    mood = "warm" if tb >= o_start else mood_of[ln["jenis"]]
     ch = prog[mood][(b // 4) % 4]; ib = b % 4
     if mood == "happy":
         if ib in (0, 2): place(music, KICK, tb); place(music, tone(mtof(ch[0] - 24), beat * 1.5, 0.2, 3, (1, .2)), tb)
@@ -131,12 +154,29 @@ def buzz():
     return 0.13 * np.sign(np.sin(2 * np.pi * 110 * x)) * np.exp(-x * 6)
 
 
+def riser(d=2.4):
+    n = rng.standard_normal(int(d * SR)); x = np.arange(len(n)) / SR
+    lp = np.convolve(n, np.ones(6) / 6, mode="same")
+    return 0.22 * lp * (x / d) ** 2 * np.clip((d - x) / 0.08, 0, 1)
+
+
+# intro seragam: riser, petik nada per huruf R-A-N-C-A-N-G, chime logo, whoosh buka adegan
+place(sfx, riser(1.2), 0.0)
+for k, m in enumerate([72, 74, 76, 79, 81, 84, 86]):
+    place(sfx, tone(mtof(m), 0.5, 0.12, 7, (1, .4, .15)), 0.45 + k * 0.11)
+for m in (72, 76, 79, 84): place(sfx, tone(mtof(m), 1.6, 0.07, 2.2, (1, .3)), 1.35)
+place(sfx, KICK * 0.9, 1.35)
+place(sfx, whoosh(0.5), INTRO - 0.35)
 for ln in lines:
-    place(sfx, whoosh(), ln["start"] - 0.2)
-    place(sfx, pop(), ln["start"] + 0.45)
-    if ln["jenis"] == "solusi": place(sfx, ding(), ln["start"] + 0.9)
-    if ln["jenis"] == "masalah": place(sfx, buzz(), ln["start"] + 0.25)
+    if ln["i"] > 1: place(sfx, whoosh(), ln["start"] - 0.25)
+    place(sfx, pop() * 0.8, ln["start"] + 0.55)
+    if ln["jenis"] == "solusi": place(sfx, ding(), ln["start"] + 1.0)
+    if ln["jenis"] == "masalah": place(sfx, buzz(), ln["start"] + 0.3)
 place(sfx, ding(), lines[-2]["start"] + 0.2)
+# outro seragam
+place(sfx, whoosh(0.5), o_start - 0.2)
+for m in (65, 69, 72, 77): place(sfx, tone(mtof(m), 2.2, 0.07, 1.6, (1, .3)), o_start + 0.25)
+for k, m in enumerate([77, 81, 84]): place(sfx, tone(mtof(m), 0.6, 0.1, 6), o_vo + 1.25 + k * 0.09)
 
 mix = vo + music + 0.9 * sfx
 mix *= min(1, 0.97 / np.abs(mix).max())
@@ -144,6 +184,6 @@ pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
 with wave.open(os.path.join(folder, "mix.wav"), "wb") as wv:
     wv.setnchannels(2); wv.setsampwidth(2); wv.setframerate(SR)
     wv.writeframes(np.repeat(pcm[:, None], 2, 1).tobytes())
-json.dump({"total": total, "fps": FPS, "lines": lines, "env": [round(float(e), 3) for e in env]},
+json.dump({"total": total, "fps": FPS, "intro": INTRO, "outro": {"start": round(o_start, 3), "vo": round(o_vo, 3), "words": outro_w}, "lines": lines, "env": [round(float(e), 3) for e in env]},
           open(os.path.join(folder, "timeline.json"), "w", encoding="utf-8"), ensure_ascii=False)
 print("total", total, "s;", [(l["i"], l["start"], l["vo"]) for l in lines])
