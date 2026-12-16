@@ -1,0 +1,71 @@
+{
+ "no": 45,
+ "judul": "Kamu pengin rumah kucing di halaman?",
+ "narasi": false,
+ "baris": [
+  {
+   "jenis": "hook",
+   "teks": "Kamu pengin rumah kucing di halaman? Siap-siap gagal empat kali dulu."
+  },
+  {
+   "jenis": "bangun",
+   "teks": "Pertama, kamu bikin rumah kayu mungil lengkap dengan bak pasir."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi pas hujan, kucingmu basah kuyup."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya atapnya pas-pasan, air hujan tampias masuk."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang atap yang lebih lebar."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi seminggu kemudian, bau pesingnya bikin mata perih."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya pasir yang basah kena urin melepas gas amonia."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu taruh toilet pasir di bawah atap dan tambah ventilasi."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi kucingmu malah kabur ke genteng tetangga."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya kucing jago memanjat, pagar biasa nggak bisa menahan."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu pasang jaring di sekeliling halaman kucing."
+  },
+  {
+   "jenis": "masalah",
+   "teks": "Tapi siang hari, kucingmu lemas kepanasan."
+  },
+  {
+   "jenis": "kenapa",
+   "teks": "Soalnya kucing hampir nggak bisa berkeringat, cuma lewat telapak kakinya."
+  },
+  {
+   "jenis": "solusi",
+   "teks": "Jadi kamu tambah teduhan dan wadah air minum."
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Selamat, kamu punya rumah kucing yang kering, wangi, dan adem!"
+  },
+  {
+   "jenis": "penutup",
+   "teks": "Tetanggamu iri, kucingnya ikut numpang tidur. Habis ini, mau kita rancang apa?"
+  }
+ ]
+}
