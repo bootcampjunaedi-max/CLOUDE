@@ -1,71 +1,72 @@
 {
- "no": 14,
- "judul": "Kamu pengin sumur bor di halaman?",
- "narasi": false,
- "baris": [
-  {
-   "jenis": "hook",
-   "teks": "Kamu pengin sumur bor di halaman? Siap-siap gagal empat kali dulu."
-  },
-  {
-   "jenis": "bangun",
-   "teks": "Pertama, kamu bor tanah sampai ketemu air."
-  },
-  {
-   "jenis": "masalah",
-   "teks": "Tapi airnya keruh kayak kopi susu."
-  },
-  {
-   "jenis": "kenapa",
-   "teks": "Soalnya dinding lubang bor runtuh, tanah dan pasir ikut tersedot."
-  },
-  {
-   "jenis": "solusi",
-   "teks": "Jadi kamu pasang pipa casing supaya dinding lubang nggak runtuh."
-  },
-  {
-   "jenis": "masalah",
-   "teks": "Tapi airnya bau besi dan bikin bak mandi kuning."
-  },
-  {
-   "jenis": "kenapa",
-   "teks": "Soalnya air tanahnya mengandung besi terlarut yang jadi karat saat kena udara."
-  },
-  {
-   "jenis": "solusi",
-   "teks": "Jadi kamu pasang filter besi sebelum air masuk ke toren."
-  },
-  {
-   "jenis": "masalah",
-   "teks": "Tapi pompanya ngos-ngosan, airnya nggak naik-naik."
-  },
-  {
-   "jenis": "kenapa",
-   "teks": "Soalnya pompa sedot cuma kuat menarik air dari kedalaman sekitar sembilan meter."
-  },
-  {
-   "jenis": "solusi",
-   "teks": "Jadi kamu pakai pompa benam yang mendorong air dari dalam sumur."
-  },
-  {
-   "jenis": "masalah",
-   "teks": "Tapi pas kemarau, sumurnya kering."
-  },
-  {
-   "jenis": "kenapa",
-   "teks": "Soalnya muka air tanah turun, dan pipamu cuma sampai lapisan air yang dangkal."
-  },
-  {
-   "jenis": "solusi",
-   "teks": "Jadi kamu bor lebih dalam sampai lapisan akuifer yang stabil."
-  },
-  {
-   "jenis": "penutup",
-   "teks": "Selamat, kamu punya sumur bor yang jernih dan deras!"
-  },
-  {
-   "jenis": "penutup",
-   "teks": "Tetanggamu iri, ember-embernya antre di pagar."
-  }
- ]
+  "no": 14,
+  "judul": "Kamu pengin sumur bor di halaman?",
+  "narasi": true,
+  "baris": [
+    {
+      "jenis": "hook",
+      "teks": "Kamu pengin sumur bor di halaman? Siap-siap gagal empat kali dulu."
+    },
+    {
+      "jenis": "bangun",
+      "teks": "Pertama, kamu bor tanah sampai ketemu air."
+    },
+    {
+      "jenis": "masalah",
+      "teks": "Tapi airnya keruh kayak kopi susu."
+    },
+    {
+      "jenis": "kenapa",
+      "teks": "Soalnya dinding lubang bor runtuh, tanah dan pasir ikut tersedot."
+    },
+    {
+      "jenis": "solusi",
+      "teks": "Jadi kamu pasang pipa casing supaya dinding lubang nggak runtuh."
+    },
+    {
+      "jenis": "masalah",
+      "teks": "Tapi airnya bau besi dan bikin bak mandi kuning."
+    },
+    {
+      "jenis": "kenapa",
+      "teks": "Soalnya air tanahnya mengandung besi terlarut yang jadi karat saat kena udara."
+    },
+    {
+      "jenis": "solusi",
+      "teks": "Jadi kamu pasang filter besi sebelum air masuk ke toren."
+    },
+    {
+      "jenis": "masalah",
+      "teks": "Tapi pompanya ngos-ngosan, airnya nggak naik-naik."
+    },
+    {
+      "jenis": "kenapa",
+      "teks": "Soalnya pompa sedot cuma kuat menarik air dari kedalaman sekitar sembilan meter."
+    },
+    {
+      "jenis": "solusi",
+      "teks": "Jadi kamu pakai pompa benam yang mendorong air dari dalam sumur."
+    },
+    {
+      "jenis": "masalah",
+      "teks": "Tapi pas kemarau, sumurnya kering."
+    },
+    {
+      "jenis": "kenapa",
+      "teks": "Soalnya muka air tanah turun, dan pipamu cuma sampai lapisan air yang dangkal."
+    },
+    {
+      "jenis": "solusi",
+      "teks": "Jadi kamu bor lebih dalam sampai lapisan akuifer yang stabil."
+    },
+    {
+      "jenis": "penutup",
+      "teks": "Selamat, kamu punya sumur bor yang jernih dan deras!"
+    },
+    {
+      "jenis": "penutup",
+      "teks": "Tetanggamu iri, ember-embernya antre di pagar."
+    }
+  ],
+  "suara": "rekaman_user"
 }
