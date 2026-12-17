@@ -1,0 +1,47 @@
+[
+ {
+  "v": "v10",
+  "t1": "KOS 10 KAMAR",
+  "hk": "AIRNYA CUMA NETES?!",
+  "fs": 140,
+  "tf": "1.75,-160,-690"
+ },
+ {
+  "v": "v11",
+  "t1": "CARPORT",
+  "hk": "LANTAINYA RETAK?!",
+  "fs": 170
+ },
+ {
+  "v": "v12",
+  "t1": "TANGGA PUTAR",
+  "hk": "KEPALA KEPENTOK!",
+  "fs": 140,
+  "tf": "1.4,60,330"
+ },
+ {
+  "v": "v14",
+  "t1": "SUMUR BOR",
+  "hk": "AIRNYA KAYAK KOPI?!",
+  "fs": 160
+ },
+ {
+  "v": "v19",
+  "t1": "AIR MANCUR",
+  "hk": "AIRNYA JADI HIJAU?!",
+  "fs": 150
+ },
+ {
+  "v": "v21",
+  "t1": "1.000 AYAM",
+  "hk": "BAUNYA SAMPAI DAPUR!",
+  "fs": 160
+ },
+ {
+  "v": "v46",
+  "t1": "BADMINTON",
+  "hk": "AWAS KEPELESET!",
+  "fs": 160,
+  "tf": "1.35,40,300"
+ }
+]
