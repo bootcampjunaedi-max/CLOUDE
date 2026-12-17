@@ -1,7 +1,7 @@
 {
  "no": 10,
  "judul": "Kamu pengin bikin kos 10 kamar?",
- "narasi": false,
+ "narasi": true,
  "baris": [
   {
    "jenis": "hook",
@@ -67,5 +67,6 @@
    "jenis": "penutup",
    "teks": "Tetanggamu iri, rumahnya mau dijadiin kos juga."
   }
- ]
+ ],
+ "suara": "k5zOcoqhg7yq43AJTw1O"
 }

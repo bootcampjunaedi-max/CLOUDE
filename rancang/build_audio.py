@@ -61,8 +61,10 @@ for i, c in enumerate(clips):
     lines.append({"i": i + 1, "start": round(t, 3), "vo": round(d, 3), "end": round(end, 3), "jenis": b["jenis"], "teks": b["teks"], "words": words[i]})
     t = end
 # outro seragam: klip bersama "Habis ini, mau kita rancang apa? ..."
-outro_c, outro_off = trim(load(os.path.join("shared", "outro.mp3")))
-outro_w = words_of(os.path.join("shared", "outro.json"), outro_off)
+SUARA = naskah.get("suara", "id3TOjfevUERGHXfU75W")
+OB = os.path.join("shared", "outro" if SUARA == "id3TOjfevUERGHXfU75W" else f"outro_{SUARA}")
+outro_c, outro_off = trim(load(OB + ".mp3"))
+outro_w = words_of(OB + ".json", outro_off)
 o_start = t + HOLD - GAP
 lines[-1]["end"] = round(o_start, 3)
 o_vo = o_start + 0.7
