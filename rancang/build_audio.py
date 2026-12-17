@@ -25,7 +25,10 @@ def trim(x, thr=0.012, keep=0.04):
 def words_of(js, off):
     """alignment per huruf -> [[kata, mulai, selesai]] relatif ke awal klip yang sudah di-trim"""
     if not os.path.exists(js): return []
-    a = json.load(open(js, encoding="utf-8"))["alignment"]
+    j = json.load(open(js, encoding="utf-8"))
+    if "words" in j:  # rekaman sendiri: waktu kata dari transkripsi
+        return [[w, round(s - off, 3), round(e - off, 3)] for w, s, e in j["words"]]
+    a = j["alignment"]
     out, cur, s0, e0 = [], "", None, None
     for ch, cs, ce in zip(a["characters"], a["character_start_times_seconds"], a["character_end_times_seconds"]):
         if ch.isspace():
@@ -63,6 +66,7 @@ for i, c in enumerate(clips):
 # outro seragam: klip bersama "Habis ini, mau kita rancang apa? ..."
 SUARA = naskah.get("suara", "id3TOjfevUERGHXfU75W")
 OB = os.path.join("shared", "outro" if SUARA == "id3TOjfevUERGHXfU75W" else f"outro_{SUARA}")
+if os.path.exists(os.path.join(folder, "vo", "outro.mp3")): OB = os.path.join(folder, "vo", "outro")  # outro dari rekaman video ini
 outro_c, outro_off = trim(load(OB + ".mp3"))
 outro_w = words_of(OB + ".json", outro_off)
 o_start = t + HOLD - GAP
