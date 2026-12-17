@@ -44,8 +44,13 @@ for i, b in enumerate(naskah["baris"]):
         c, off = trim(load(os.path.join(folder, "vo", f"l{i+1:02d}.mp3")))
         clips.append(c); words.append(words_of(os.path.join(folder, "vo", f"l{i+1:02d}.json"), off))
     else:
-        words.append([])  # tanpa narasi: durasi baca teks ~2,5 kata/detik + jeda
-        d = max(2.8, len(b["teks"].split()) / 2.5 + 0.45)
+        # tanpa narasi: durasi baca teks ~2,5 kata/detik; waktu tiap kata untuk teks karaoke
+        ws = b["teks"].split(); d = max(2.8, len(ws) / 2.5 + 0.35)
+        wt = [len(w) + 2.5 + (2.5 if w[-1] in ".,!?" else 0) for w in ws]; span, acc, out = d - 0.45, 0.0, []
+        for w, x in zip(ws, wt):
+            s0 = 0.1 + acc / sum(wt) * span; acc += x
+            out.append([w, round(s0, 3), round(0.1 + acc / sum(wt) * span - 0.05, 3)])
+        words.append(out)
         clips.append(np.zeros(int(d * SR)))
 
 lines, t = [], INTRO + LEAD
@@ -67,7 +72,7 @@ N = int(total * SR)
 vo = np.zeros(N)
 for ln, c in zip(lines, clips):
     i = int(ln["start"] * SR); vo[i:i + len(c)] += c[:N - i]
-i = int(o_vo * SR); vo[i:i + len(outro_c)] += outro_c[:N - i]
+if NARASI: i = int(o_vo * SR); vo[i:i + len(outro_c)] += outro_c[:N - i]
 vo *= 0.9 / max(1e-9, np.abs(vo).max())
 
 hop = SR // FPS

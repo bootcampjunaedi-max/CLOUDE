@@ -139,21 +139,21 @@ export function netWall(w, h, color = '#e9eef2') { // grid of thin bars
 }
 
 // ------------------------------------------------------------------ dunia di sekitar diorama
-function buildWorld(scene, O, gw, gd, clear) {
-  const r = E.rng(77);
+function buildWorld(scene, O, gw, gd, clear, depth = 2.75) {
+  const r = E.rng(77); const GY = -Math.max(2.9, depth + 0.1);
   O.world = new THREE.Group(); scene.add(O.world);
-  const meadow = new THREE.Mesh(new THREE.CircleGeometry(160, 40), mat('#8fd17a')); meadow.rotation.x = -Math.PI / 2; meadow.position.y = -2.9; meadow.receiveShadow = true; O.world.add(meadow);
+  const meadow = new THREE.Mesh(new THREE.CircleGeometry(160, 40), mat('#8fd17a')); meadow.rotation.x = -Math.PI / 2; meadow.position.y = GY; meadow.receiveShadow = true; O.world.add(meadow);
   // bukit jauh
   for (let i = 0; i < 26; i++) {
     const a = i / 26 * Math.PI * 2 + r() * 0.2, R = 55 + r() * 35;
     const h = ico(8 + r() * 10, ['#6fbf62', '#5fae58', '#7fca6a', '#86b8d8'][i % 4 === 3 ? 3 : i % 3], 1);
-    h.scale.y = 0.45 + r() * 0.3; h.position.set(Math.cos(a) * R, -2.9, Math.sin(a) * R); h.castShadow = false; O.world.add(h);
+    h.scale.y = 0.45 + r() * 0.3; h.position.set(Math.cos(a) * R, GY, Math.sin(a) * R); h.castShadow = false; O.world.add(h);
   }
   // pohon di sekeliling
   for (let i = 0; i < 46; i++) {
     const a = r() * Math.PI * 2, R = Math.max(gw, gd) * 0.75 + 3 + r() * 22;
     const tr = tree(Math.cos(a) * R, Math.sin(a) * R, 0.9 + r() * 0.9, ['#4fae4a', '#3f9c45', '#66bb55', '#8cc84b'][i % 4]);
-    tr.position.y = -2.9; tr.rotation.y = r() * 6; O.world.add(tr);
+    tr.position.y = GY; tr.rotation.y = r() * 6; O.world.add(tr);
   }
   // awan
   O.clouds = [];
@@ -201,7 +201,7 @@ export function makeVideo(spec) {
     const { scene } = ctx; const O = {};
     const G = spec.ground || {};
     O.ground = E.groundBlock(G.w || 13, G.d || 10.5, G.layers); scene.add(O.ground);
-    buildWorld(scene, O, G.w || 13, G.d || 10.5, spec.clear || []);
+    buildWorld(scene, O, G.w || 13, G.d || 10.5, spec.clear || [], G.layers ? G.layers.reduce((a, l) => a + l[1], 0) : 2.75);
     O.owner = E.person(spec.ownerLook || { shirt: '#ff7a59', pants: '#2f4a7a' }); scene.add(O.owner.g);
     O.neighbor = E.person({ shirt: '#8e6cff', pants: '#3b3b3b', hair: '#5a3a1a', skin: '#e8b48a' }); scene.add(O.neighbor.g);
     const F = spec.fence || { x: 5.0, z0: -5.0, z1: 5.0 };
